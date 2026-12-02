@@ -1,58 +1,91 @@
-# When the going gets tough, the tough get going.
+# One step at a time, keep going
 
-[![中文](https://img.shields.io/badge/中文-red?style=flat-square)](README_cn.md)
+**Kunwu Chan (陈涛) · Linux Kernel Developer | Memory Management · RCU / SRCU · Virtualization Performance**
 
+[中文](README_cn.md) · [Kernel commits](https://github.com/torvalds/linux/commits/master/?author=KunWuChan) · [Contact](mailto:kunwu.chan@gmail.com)
 
-I am Kunwu.Chan（Chinese name is "陈涛"，courtesy name is "昆吾"）, a Linux kernel developer. <br>
+My name is Chen Tao (陈涛), courtesy name Kunwu (昆吾); I go by Kunwu Chan in the kernel community. I graduated from Harbin Institute of Technology with a degree in Computer Science and Technology . And one of the founders of [**Kernel Mastery (笑傲内核)**](https://aicoding.csdn.net/6a5df69e10ee7a33f28f90a2.html).
 
-I also collaborated with Barry Song on multiple memory management research topics, including the optimization of per-VMA locks [1](https://lore.kernel.org/linux-mm/20260430040427.4672-1-baohua@kernel.org/) [2](https://lore.kernel.org/linux-mm/20260430040427.4672-2-baohua@kernel.org/) [3](https://lore.kernel.org/linux-mm/20260430040427.4672-3-baohua@kernel.org/). <br>
-This body of work laid solid technical groundwork for his presentation 'Optimising major page faults' delivered at this year’s LSF (Linux Storage, Filesystem & Memory Management Summit).
-We also tackled high-order memory allocation issues under network workloads [4](https://lore.kernel.org/all/20260422021842.78495-1-baohua@kernel.org/) [5](https://lore.kernel.org/all/20260417081138.23426-1-lianux.mm@gmail.com/).
+I have broad experience in Linux kernel performance analysis and tuning, subsystem design, and memory safety, with a focus on memory management, DAMON, swap, MGLRU, and RCU/SRCU.
 
-From 2023 to 2024, my main contributions centered on memory safety vulnerability mitigation. I adopted a proactive preemption approach to block vulnerabilities before they could be exploited. For instance, flaws tracked under CVE-2023-52675, CVE-2023-52607, CVE-2023-52686, CVE-2024-35940, CVE-2024-35943 and CVE-2024-26771 were all patched prior to public disclosure.
+Recent work covers memory hotness analysis in virtualized environments, integrating ARM SPE hardware sampling with DAMON, and SRCU synchronization performance and correctness. I'm also interested in memory efficiency for AI-cloud and virtualization workloads.
 
-Within a single year, my work was featured three times on Kylin Software’s official WeChat public account:<br>
-[Linux 6.9版本内核贡献数量领先！他们来自麒麟软件](https://mp.weixin.qq.com/s/6ccs4lx-EnZYGtjU-hYG9g?poc_token=HBNOT2qjKvVYk1JH82j_ny_Jdt70nJzaKb7IZP6W) <br>
-[2024 Linux kernel补丁贡献量出炉：麒麟软件在中国企业名列前茅](https://mp.weixin.qq.com/s/SvGD_VmBDE67SLZ4MSvP3A) <br>
-[对话Linux之父！麒麟软件代表参加内核顶会](https://mp.weixin.qq.com/s/2Z_PB2HpsWQYCiWfi70Mbg) <br>
+## CLK 2026 — Official Coverage
 
+- **[聚焦开源生态与AI前沿：第二十一届中国Linux内核开发者大会圆满落幕](https://mp.weixin.qq.com/s/OokU2Cs3KimoqPR_Yf4L-A)**
+- **[虚拟化架构分论坛议程一览，底层机制、AI 负载与内存判定有何新解？｜CLK 2026](https://mp.weixin.qq.com/s/FXH2Fkvf0qL20YTdlb7juQ)**
+- [CLK 2026 recap](https://developer.aliyun.com/article/1785241) — Talk: **From KVM SRCU latency to Atomic SRCU: grace-period latency analysis and optimization**
+- [CLK 2026 recap](https://developer.aliyun.com/article/1785241) — Joint talk with Lian Wang: **Granularity gaps in host-side DAMON hotness under KVM/THP, and evidence for demotion**
 
-## Open Source Contribution
-### My contributions to the Linux kernel community:
-- **Number of contributions**: About 100+ [6](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/?qt=author&q=kunwu.chan)<br>
-- **RCU**: My previous technical analysis[Observations on KVM SRCU Grace-Period Latency](https://docs.google.com/document/d/1zcfgDfvlwvuXPaiql91ydBdf89IQTEJ3A-i6-1qEWio/edit?usp=sharing) has been included in the official[Linux-Kernel RCU Design Documents](https://docs.google.com/document/d/1GCdQC8SDbb54W1shjEXqGZ0Rq8a6kIeYutdSIajfpLA/edit?pli=1&tab=t.0#heading=h.ytgz5i5df43s) by Paul E. McKenney, the father of RCU.
-<br>
+## LPC 2026 — Talk & ARM SPE Citations
+
+- **Talk** — joint talk with Lian Wang: **Host-side DAMON Hotness under KVM/THP: Granularity Gaps and Evidence for Demotion** — [session page](https://lpc.events/event/20/contributions/2453/)
+- **ARM SPE cited**:
+  - Introduced in the LPC 2026 report *Breaking through Accessed Bit Limits of DAMON* — [PDF](https://lpc.events/event/20/contributions/2453/attachments/2032/4710/damon_extension.pdf)
+  - Ravi Jonnalagadda's *Beyond Weighted Interleaving* (page 7) explicitly mentions **"Arm SPE via Kunwu's AUX backend"**, pointing to the AUX backend as a way to extend memory-hotness information through ARM SPE — [PDF](https://lpc.events/event/20/contributions/2453/attachments/2032/4915/beyond-weighted-interleaving.pdf#page=7)
+
+## Contributions
+
+### RCU / SRCU — synchronization performance & correctness
+
+I contributed to Atomic SRCU, including the **reader-free fastpath**, atomic-context correctness fixes, and the matching tests; these patches are now in mainline. The fastpath skips grace-period handling when no reader is waiting. Supporting work covers IRQ-state preservation and test coverage through rcutorture, KCSAN, and lockdep.
+
+[commit 1](https://github.com/torvalds/linux/commit/30d89cea5fa0118e4aec52511ab8210da4c363d9) · [commit 2](https://github.com/torvalds/linux/commit/13fbbaefb0ac4e4a37e357e0083ca67e84302cd6) · [commit 3](https://github.com/torvalds/linux/commit/ddd326d8f36d6943a510e93ddf16c43037fef1c1)
+
+My [technical analysis](https://docs.google.com/document/d/1zcfgDfvlwvuXPaiql91ydBdf89IQTEJ3A-i6-1qEWio/edit) is collected in the [reference list](https://docs.google.com/document/d/1GCdQC8SDbb54W1shjEXqGZ0Rq8a6kIeYutdSIajfpLA/edit) maintained by Paul E. McKenney.
+
+### Memory management — from reproduction to validation
+
+With Barry Song and Lian Wang, I worked on per-VMA locks, page-fault handling, and high-order memory allocation — building stress scenarios, running performance tests, and reviewing code. I'm a co-developer on a public RFC addressing over-reclaim of high-order memory allocations.
+
+[RFC 1](https://lore.kernel.org/all/20260404091936.51961-1-lianux.mm@gmail.com/) · [RFC 2](https://lore.kernel.org/all/20260422021842.78495-1-baohua@kernel.org/)
+
+### DAMON — virtualized hotness analysis
+
+I fixed DAMON selftests and, with Lian Wang, analyzed the granularity gap in host-side memory-hotness observation under KVM/THP. This work was presented at LPC 2026 and CLK 2026.
+
+[commit](https://github.com/torvalds/linux/commit/0185159faf9ec26a2d26b1f371f84109af9c49df) · [LPC 2026](https://lpc.events/event/20/contributions/2453/)
+
+### DAMON — PMU / ARM SPE hardware sampling
+
+I developed the ARM SPE backend, which feeds hardware-sampled access information into DAMON, and submitted the observability framework RFC for the hardware sampling path. The ARM SPE backend RFC is cited by both *Breaking through Accessed Bit Limits of DAMON* and *Beyond Weighted Interleaving*, and the work is also covered in the DAMON maintainer's release notes.
+
+[RFC 1](https://lore.kernel.org/all/20260816142222.689624-1-kunwu.chan@linux.dev/) · [RFC 2](https://lore.kernel.org/all/20260818061031.827057-1-kunwu.chan@linux.dev/) · [report 1](https://lpc.events/event/20/contributions/2453/attachments/2032/4710/damon_extension.pdf) · [report 2](https://lpc.events/event/20/contributions/2453/attachments/2032/4915/beyond-weighted-interleaving.pdf#page=7) · [release notes](https://lkml.iu.edu/2608.3/12340.html)
+
+### Robustness & security fixes
+
+Early contributions include fixes for memory-allocation failures and null-pointer bugs, six of which later received CVE numbers across PowerPC, pstore, power management, and DMA drivers.
+
+<details>
+<summary>Six CVEs and their mainline fixes</summary>
+
+| CVE | Fix | Mainline commit |
+| --- | --- | --- |
+| [CVE-2023-52675](https://www.cve.org/CVERecord?id=CVE-2023-52675) | PowerPC IMC PMU: allocation-failure check | [commit](https://github.com/torvalds/linux/commit/0a233867a39078ebb0f575e2948593bbff5826b3) |
+| [CVE-2023-52607](https://www.cve.org/CVERecord?id=CVE-2023-52607) | PowerPC page-table cache: null-pointer fix | [commit](https://github.com/torvalds/linux/commit/f46c8a75263f97bda13c739ba1c90aced0d3b071) |
+| [CVE-2023-52686](https://www.cve.org/CVERecord?id=CVE-2023-52686) | PowerPC PowerNV: allocation-failure check | [commit](https://github.com/torvalds/linux/commit/8649829a1dd25199bbf557b2621cedb4bf9b3050) |
+| [CVE-2024-35940](https://www.cve.org/CVERecord?id=CVE-2024-35940) | pstore: allocation-failure check on log-read path | [commit](https://github.com/torvalds/linux/commit/98bc7e26e14fbb26a6abf97603d59532475e97f8) |
+| [CVE-2024-35943](https://www.cve.org/CVERecord?id=CVE-2024-35943) | TI power domains: allocation-failure check on init path | [commit](https://github.com/torvalds/linux/commit/5d7f58ee08434a33340f75ac7ac5071eea9673b3) |
+| [CVE-2024-26771](https://www.cve.org/CVERecord?id=CVE-2024-26771) | TI EDMA: allocation-failure check on probe path | [commit](https://github.com/torvalds/linux/commit/6e2276203ac9ff10fc76917ec9813c660f627369) |
+
+</details>
+
+## Talks
+
+| Event | Topic & role |
+| --- | --- |
+| [CLK 2026](https://mp.weixin.qq.com/s/OokU2Cs3KimoqPR_Yf4L-A) | **聚焦开源生态与AI前沿：第二十一届中国Linux内核开发者大会圆满落幕** |
+| [CLK 2026](https://mp.weixin.qq.com/s/FXH2Fkvf0qL20YTdlb7juQ) | **虚拟化架构分论坛议程一览，底层机制、AI 负载与内存判定有何新解？** |
+| [LPC 2026](https://lpc.events/event/20/contributions/2453/) | Joint talk with Lian Wang: **Host-side DAMON Hotness under KVM/THP: Granularity Gaps and Evidence for Demotion** |
+| [CLK 2026](https://developer.aliyun.com/article/1785241) | Talk: **From KVM SRCU latency to Atomic SRCU: grace-period latency analysis and optimization** |
+| [CLK 2026](https://developer.aliyun.com/article/1785241) | Joint talk with Lian Wang: **Granularity gaps in host-side DAMON hotness under KVM/THP, and evidence for demotion** |
 
 ## Skills
-![Linux](https://img.shields.io/badge/-Linux-000000?style=flat&logo=Linux)
-![C](https://img.shields.io/badge/-C-00599C?style=flat&logo=C)
-![C](https://img.shields.io/badge/-Rust-00599C?style=flat&logo=RUST)
-![Git](https://img.shields.io/badge/-Git-F05032?style=flat&logo=Git)
-<br>Broad-ranging, always maintaining curiosity and desire to explore technology<br>
-<br>In the past ten years, the kernel has involved RCU, virtualization, memory security and other fields<br>
-Stay hungry in kernel technology, take one step at a time, and work hard for a long time
 
-## Technical exchange & internal recommendation, please contact me:
-- :email: [internal recommendation](mailto:kunwu.chan@gmail.com)
-- :email: [technical explore](mailto:kunwu.chan@linux.dev)
-- [contact me by GitHub](https://github.com/contact)
+C, Rust, Linux kernel debugging and performance analysis; memory management, DAMON, swap, MGLRU, RCU/SRCU, KVM; concurrency and memory-ordering analysis, perf / ARM SPE, rcutorture, KCSAN, lockdep.
 
-## Hobbies
-Hiking:
-- The highest mountain I’ve climbed: Mount Siguniang’s Second Peak (5,270 meters above sea level)
-- I have traveled from south to north. When I am bored, I like to go to the mountains alone. Heavy camping and drinking tea by the river are all OK <br>
-- I went to Tiger Leaping Gorge in Yunnan in 2023, saw the narrowest part of the Yangtze River. Along the river, the majestic Haba Snow Mountain stands to the left, while the splendid Thirteen Peaks of Jade Dragon Snow Mountain can be admired to the right, with the relentless rush of the Jinsha River flowing beneath. When I climbed the 168-meter ladder using my hands and feet, I felt that my fear of heights was improved a little. The profile picture I’m using now was taken on the mountain on the Tiger Leaping Gorge Highway. I was facing the Jade Dragon Snow Mountain.
-- During the May Day holiday in 2023, I completed a 100km hiking trip on Hong Kong’s MacLehose Trail while carrying tent supplies and camping.
-- Professional ability: "Primary Mountain Outdoor Instructor" of China Mountaineering Association, "Level 3 Mountain Outdoor Athlete" of China Mountaineering Association, and Mountain Eagle One-Star Outdoor Leader<br>
+## Outside of code
 
-Cycling:<br>
-- In summer and autumn, I like to ride shared bicycles from Changsha to Xiangtan and back<br>
+I enjoy hiking, cycling, and running marathons. I've done the 100 km MacLehose Trail carrying a full camping pack, and climbed Mount Siguniang's Second Peak (5,270 m). I hold the China Mountaineering Association's Primary Mountain Outdoor Instructor and Level 3 Mountain Outdoor Athlete certifications.
 
-Marathon
-- I recently started running and completed my first half marathon in March 2025 and will be running my second half marathon in April.
-
-A lover of Ming Dynasty historical novels<br>
-
-## Number of visitors
-[![HitCount](https://hits.sh/github.com/kunwuchan.svg)](https://hits.sh/github.com/kunwuchan/)
-
+*One step at a time, keep going.*
