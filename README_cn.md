@@ -11,7 +11,8 @@
 近期工作包括虚拟化环境中的内存热度分析、ARM SPE 硬件采样与 DAMON 集成，以及 SRCU 同步性能与正确性改进；同时关注 AI 云和虚拟化场景下的内存效率问题。
 
 ## CLK 2026 官方报道
-
+- **[KVM 的 SRCU 为什么会等这么久？从调度追踪到 Atomic SRCU 快路径](https://mp.weixin.qq.com/s/JbGMmbprA-NEdFKUN6CdjA)**
+- **[开启透明大页后，DAMON 为什么报出更多热内存？从粒度偏差到细粒度观测](https://mp.weixin.qq.com/s/xfg_4DegrqJHN8kvWsJJVA)**
 - **[聚焦开源生态与AI前沿：第二十一届中国Linux内核开发者大会圆满落幕](https://mp.weixin.qq.com/s/OokU2Cs3KimoqPR_Yf4L-A)**
 - **[虚拟化架构分论坛议程一览，底层机制、AI 负载与内存判定有何新解？｜CLK 2026](https://mp.weixin.qq.com/s/FXH2Fkvf0qL20YTdlb7juQ)**
 - [CLK 2026 · 虚拟化架构分论坛](https://developer.aliyun.com/article/1785241) | 演讲：**从 KVM SRCU 延迟到 Atomic SRCU：Grace Period 延迟分析与性能优化**
