@@ -11,11 +11,13 @@ I have broad experience in Linux kernel performance analysis and tuning, subsyst
 Recent work covers memory hotness analysis in virtualized environments, integrating ARM SPE hardware sampling with DAMON, and SRCU synchronization performance and correctness. I'm also interested in memory efficiency for AI-cloud and virtualization workloads.
 
 ## CLK 2026 — Official Coverage
-
+- **[KVM 的 SRCU 为什么会等这么久？从调度追踪到 Atomic SRCU 快路径](https://mp.weixin.qq.com/s/JbGMmbprA-NEdFKUN6CdjA)**
+- **[开启透明大页后，DAMON 为什么报出更多热内存？从粒度偏差到细粒度观测](https://mp.weixin.qq.com/s/xfg_4DegrqJHN8kvWsJJVA)**
 - **[聚焦开源生态与AI前沿：第二十一届中国Linux内核开发者大会圆满落幕](https://mp.weixin.qq.com/s/OokU2Cs3KimoqPR_Yf4L-A)**
 - **[虚拟化架构分论坛议程一览，底层机制、AI 负载与内存判定有何新解？｜CLK 2026](https://mp.weixin.qq.com/s/FXH2Fkvf0qL20YTdlb7juQ)**
 - [CLK 2026 recap](https://developer.aliyun.com/article/1785241) — Talk: **From KVM SRCU latency to Atomic SRCU: grace-period latency analysis and optimization**
 - [CLK 2026 recap](https://developer.aliyun.com/article/1785241) — Joint talk with Lian Wang: **Granularity gaps in host-side DAMON hotness under KVM/THP, and evidence for demotion**
+
 
 ## LPC 2026 — Talk & ARM SPE Citations
 
