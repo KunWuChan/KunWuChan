@@ -44,7 +44,7 @@ With Barry Song and Lian Wang, I worked on per-VMA locks, page-fault handling, a
 
 ### DAMON — virtualized hotness analysis
 
-I fixed DAMON selftests and, with Lian Wang, analyzed the granularity gap in host-side memory-hotness observation under KVM/THP. This work was presented at LPC 2026 and CLK 2026.
+With Lian Wang, analyzed the granularity gap in host-side memory-hotness observation under KVM/THP. This work was presented at LPC 2026 and CLK 2026.
 
 [commit](https://github.com/torvalds/linux/commit/0185159faf9ec26a2d26b1f371f84109af9c49df) · [LPC 2026](https://lpc.events/event/20/contributions/2453/)
 
