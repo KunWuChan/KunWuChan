@@ -43,7 +43,7 @@
 
 ### DAMON：虚拟化热度分析
 
-参与 DAMON 自测试修复，并与王炼共同分析 KVM/THP 场景下宿主机内存热度观测的粒度偏差，相关研究在 LPC 2026 和 CLK 2026 分享。
+与王炼共同分析 KVM/THP 场景下宿主机内存热度观测的粒度偏差，相关研究在 LPC 2026 和 CLK 2026 分享。
 
 [提交](https://github.com/torvalds/linux/commit/0185159faf9ec26a2d26b1f371f84109af9c49df) · [LPC 2026](https://lpc.events/event/20/contributions/2453/)
 
